@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rescuer & Admin Dashboard - PawsitiveBD</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">🐾 PawsitiveBD</a>
+    </div>
+  </header>
+
+  <div class="container">
+    <h2 class="section-title">Rescuer & Admin Control Panel</h2>
+    <p style="color: #666; margin-bottom: 2rem;">Accept incoming rescue alerts, update treatment stages, and verify community rescuers.</p>
+
+    <h3 style="color: #1b5e20;">🚑 Live Rescue Case Queue</h3>
+    <div id="dashboard-cases" class="grid" style="margin-bottom: 3rem;"></div>
+
+    <h3 style="color: #1b5e20; margin-bottom: 1rem;">📡 Live System Activity Stream</h3>
+    <div id="activity-log-container" style="background: #fff; border-radius: 12px; padding: 1.2rem; max-height: 220px; overflow-y: auto; margin-bottom: 3rem;">
+      <p style="color: #666; font-size: 0.9rem;">🕒 Dhaka rescue network online.</p>
+    </div>
+
+    <h3 style="color: #1b5e20; margin-bottom: 1rem;">🛡️ Admin: Rescuer & Shelter Verification</h3>
+    <div style="background: #fff; padding: 1.5rem; border-radius: 12px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; padding: 0.75rem 0; border-bottom: 1px solid #eee;">
+        <div>
+          <strong>Uttara Street Paws Volunteer Group</strong>
+          <p style="font-size: 0.9rem; color: #666;">NID & Shelter Address Submitted • Dhaka North</p>
+        </div>
+        <button class="btn-primary verify-btn">Verify Rescuer</button>
+      </div>
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; padding: 0.75rem 0;">
+        <div>
+          <strong>Dr. Mahbub Alam (Vet Clinic Partner)</strong>
+          <p style="font-size: 0.9rem; color: #666;">BVC Registration #4419 • Dhanmondi</p>
+        </div>
+        <button class="btn-primary verify-btn">Verify Rescuer</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 PawsitiveBD. Built for community animal rescue in Bangladesh.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

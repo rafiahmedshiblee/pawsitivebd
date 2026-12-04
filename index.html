@@ -16,17 +16,48 @@
         <li><a href="index.html" class="active">Home</a></li>
         <li><a href="cases.html">Rescue Cases</a></li>
         <li><a href="adopt.html">Adopt</a></li>
+        <li><a href="feeding.html">Feeding Map</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
         <li><a href="report.html">Report Animal</a></li>
-        <li><a href="login.html" class="btn-login">Login</a></li>
+        <li><a href="profile.html">My Profile</a></li>
+        <li><a href="login.html" class="btn-login" style="background: #2e7d32; color: white; padding: 0.4rem 0.9rem; border-radius: 6px;">Hi, Rafi</a></li>
       </ul>
     </div>
   </header>
+
+  <!-- Emergency SOS Banner -->
+  <div style="background: #d32f2f; color: white; text-align: center; padding: 0.75rem 1rem; font-weight: 600; font-size: 0.95rem;">
+    🚨 Emergency Street Animal Accident in Dhaka? 
+    <a href="report.html" style="color: #ffeb3b; text-decoration: underline; margin-left: 0.5rem;">Report Instantly Now &rarr;</a>
+  </div>
 
   <!-- Hero Section -->
   <section class="hero">
     <h1>Give Street Animals a Second Chance</h1>
     <p>Report injured strays, track rescue updates, and find your next furry companion in Bangladesh.</p>
     <a href="report.html" class="btn-primary">Report an Injured Animal</a>
+  </section>
+
+  <!-- Live Impact Statistics Section -->
+  <section style="background: #1b5e20; color: white; padding: 2.5rem 1rem;">
+    <div class="container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; text-align: center; margin: 0 auto;">
+      <div>
+        <h2 id="stat-reports" style="font-size: 2.5rem; margin-bottom: 0.3rem; color: #a5d6a7;">0</h2>
+        <p style="font-size: 1rem; opacity: 0.9;">Active Rescue Reports</p>
+      </div>
+      <div>
+        <h2 style="font-size: 2.5rem; margin-bottom: 0.3rem; color: #a5d6a7;">4</h2>
+        <p style="font-size: 1rem; opacity: 0.9;">Verified Dhaka Feeding Hubs</p>
+      </div>
+      <div>
+        <h2 style="font-size: 2.5rem; margin-bottom: 0.3rem; color: #a5d6a7;">18+</h2>
+        <p style="font-size: 1rem; opacity: 0.9;">Community Rescuers</p>
+      </div>
+      <div>
+        <h2 style="font-size: 2.5rem; margin-bottom: 0.3rem; color: #a5d6a7;">100%</h2>
+        <p style="font-size: 1rem; opacity: 0.9;">Free Community Platform</p>
+      </div>
+    </div>
   </section>
 
   <!-- Main Content Container -->
@@ -43,7 +74,7 @@
       <h2 class="section-title">Recent Rescue Cases</h2>
       <div class="grid">
         <div class="card">
-          <div style="height:200px; background:#ddd; display:flex; align-items:center; justify-content:center; color:#777;">[Rescue Photo]</div>
+          <img src="images/g6.avif" alt="Injured Stray Dog">
           <div class="card-content">
             <h3>Injured Stray Dog - Uttara</h3>
             <p><strong>Status:</strong> Reported 🔴</p>
@@ -51,7 +82,7 @@
           </div>
         </div>
         <div class="card">
-          <div style="height:200px; background:#ddd; display:flex; align-items:center; justify-content:center; color:#777;">[Rescue Photo]</div>
+          <img src="images/british_shorthair1.jpg" alt="Kitten with Eye Infection">
           <div class="card-content">
             <h3>Kitten with Eye Infection - Dhanmondi</h3>
             <p><strong>Status:</strong> Under Treatment 🟡</p>
@@ -59,7 +90,7 @@
           </div>
         </div>
         <div class="card">
-          <div style="height:200px; background:#ddd; display:flex; align-items:center; justify-content:center; color:#777;">[Rescue Photo]</div>
+          <img src="images/pomerian1.jpg" alt="Abandoned Puppy">
           <div class="card-content">
             <h3>Abandoned Puppy - Bashundhara</h3>
             <p><strong>Status:</strong> Rescued 🟢</p>
@@ -71,22 +102,33 @@
 
     <!-- Featured Adoptable Animals -->
     <section>
-      <h2 class="section-title">Featured Adoptable Animals</h2>
+      <h2 class="section-title" style="margin-top: 3.5rem;">Featured Adoptable Animals</h2>
       <div class="grid">
         <div class="card">
-          <div style="height:200px; background:#e0e0e0; display:flex; align-items:center; justify-content:center; color:#777;">[Pet Photo]</div>
+          <img src="images/ragdoll1.jpg" alt="Simba">
           <div class="card-content">
-            <h3>Simba (Local Cat)</h3>
-            <p>Age: 8 Months | Vaccinated: Yes ✅</p>
-            <a href="adopt.html" class="btn-primary" style="margin-top: 1rem; display:inline-block; padding: 0.5rem 1rem; font-size: 0.9rem;">View Details</a>
+            <h3>Simba (Ragdoll)</h3>
+            <p style="margin: 0.4rem 0;">Age: 8 Months</p>
+            <p style="margin-bottom: 1rem;">Vaccinated: Yes ✅</p>
+            <a href="adopt.html" class="btn-primary" style="display: block; text-align: center; text-decoration: none;">View Details</a>
           </div>
         </div>
         <div class="card">
-          <div style="height:200px; background:#e0e0e0; display:flex; align-items:center; justify-content:center; color:#777;">[Pet Photo]</div>
+          <img src="images/rottweiler1.webp" alt="Rocky">
           <div class="card-content">
-            <h3>Rocky (Deshi Dog)</h3>
-            <p>Age: 1 Year | Vaccinated: Yes ✅</p>
-            <a href="adopt.html" class="btn-primary" style="margin-top: 1rem; display:inline-block; padding: 0.5rem 1rem; font-size: 0.9rem;">View Details</a>
+            <h3>Rocky (Rottweiler)</h3>
+            <p style="margin: 0.4rem 0;">Age: 2 Years</p>
+            <p style="margin-bottom: 1rem;">Vaccinated: Yes ✅</p>
+            <a href="adopt.html" class="btn-primary" style="display: block; text-align: center; text-decoration: none;">View Details</a>
+          </div>
+        </div>
+        <div class="card">
+          <img src="images/nfc4.jpg" alt="Oliver">
+          <div class="card-content">
+            <h3>Delilah (Forest Cat)</h3>
+            <p style="margin: 0.4rem 0;">Age: 1.5 Years</p>
+            <p style="margin-bottom: 1rem;">Vaccinated: Yes ✅</p>
+            <a href="adopt.html" class="btn-primary" style="display: block; text-align: center; text-decoration: none;">View Details</a>
           </div>
         </div>
       </div>
@@ -99,5 +141,6 @@
     <p>&copy; 2026 PawsitiveBD. Built for community animal rescue in Bangladesh.</p>
   </footer>
 
+  <script src="script.js"></script>
 </body>
 </html>

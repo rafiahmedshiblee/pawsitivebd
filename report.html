@@ -16,8 +16,11 @@
         <li><a href="index.html">Home</a></li>
         <li><a href="cases.html">Rescue Cases</a></li>
         <li><a href="adopt.html">Adopt</a></li>
-        <li><a href="report.html" class="active">Report Animal</a></li>
-        <li><a href="login.html" class="btn-login">Login</a></li>
+        <li><a href="feeding.html">Feeding Map</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="report.html">Report Animal</a></li>
+        <li><a href="profile.html">My Profile</a></li>
+        <li><a href="login.html" class="btn-login" style="background: #2e7d32; color: white; padding: 0.4rem 0.9rem; border-radius: 6px;">Hi, Rafi</a></li>
       </ul>
     </div>
   </header>
@@ -27,7 +30,7 @@
     <h2 class="section-title">Report an Injured or Sick Animal</h2>
     <p style="text-align: center; color: #666; margin-bottom: 2rem;">Fill out the details below so local volunteer rescuers can locate and assist the animal quickly.</p>
     
-    <form style="background: #ffffff; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+    <form id="report-form" style="background: #ffffff; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
       
       <!-- Animal Species -->
       <div style="margin-bottom: 1.5rem;">
@@ -66,7 +69,10 @@
         <label for="description" style="display: block; font-weight: 600; margin-bottom: 0.5rem;">Detailed Description</label>
         <textarea id="description" rows="4" placeholder="Describe the animal's condition, exact spot, or behavior..." style="width: 100%; padding: 0.75rem; border: 1px solid #ccc; border-radius: 4px;"></textarea>
       </div>
-
+<!-- Quick Demo Auto-Fill Button -->
+<div style="text-align: right; margin-bottom: 1rem;">
+  <button type="button" id="demo-fill-btn" style="background: #e8f5e9; color: #2e7d32; border: 1px dashed #2e7d32; padding: 0.4rem 0.8rem; border-radius: 5px; font-size: 0.85rem; cursor: pointer;">⚡ Auto-Fill Demo Data</button>
+</div>
       <!-- Submit Button -->
       <button type="submit" class="btn-primary" style="width: 100%; border: none; cursor: pointer; font-size: 1rem;">Submit Rescue Report</button>
       
@@ -77,6 +83,6 @@
   <footer>
     <p>&copy; 2026 PawsitiveBD. Built for community animal rescue in Bangladesh.</p>
   </footer>
-
+<script src="script.js"></script>
 </body>
 </html>

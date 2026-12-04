@@ -16,8 +16,11 @@
         <li><a href="index.html">Home</a></li>
         <li><a href="cases.html">Rescue Cases</a></li>
         <li><a href="adopt.html" class="active">Adopt</a></li>
+        <li><a href="feeding.html">Feeding Map</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
         <li><a href="report.html">Report Animal</a></li>
-        <li><a href="login.html" class="btn-login">Login</a></li>
+        <li><a href="profile.html">My Profile</a></li>
+        <li><a href="login.html" class="btn-login" style="background: #2e7d32; color: white; padding: 0.4rem 0.9rem; border-radius: 6px;">Hi, Rafi</a></li>
       </ul>
     </div>
   </header>
@@ -25,39 +28,78 @@
   <!-- Adoption Listings Container -->
   <div class="container">
     <h2 class="section-title">Adoptable Animals</h2>
-    <p style="text-align: center; color: #666; margin-bottom: 2rem;">Give a rescued animal a loving forever home.</p>
+    <p style="text-align: center; color: #666; margin-bottom: 1.5rem;">Give a rescued animal a loving forever home.</p>
+
+    <!-- Search & Filter Bar -->
+    <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem;">
+      <input type="text" id="adopt-search" placeholder="Search by name or breed..." style="padding: 0.6rem 1rem; border: 1px solid #ccc; border-radius: 6px; width: 240px;">
+      <select id="filter-species" style="padding: 0.6rem 1rem; border: 1px solid #ccc; border-radius: 6px;">
+        <option value="all">All Species</option>
+        <option value="cat">Cats & Kittens</option>
+        <option value="dog">Dogs</option>
+      </select>
+      <select id="filter-vaccine" style="padding: 0.6rem 1rem; border: 1px solid #ccc; border-radius: 6px;">
+        <option value="all">All Vaccination Status</option>
+        <option value="yes">Vaccinated ✅</option>
+        <option value="pending">Pending ⏳</option>
+      </select>
+    </div>
 
     <div class="grid">
-      <!-- Pet Card 1 -->
+      <!-- Pet 1: Norwegian Forest Cat -->
       <div class="card">
-        <div style="height:200px; background:#e0e0e0; display:flex; align-items:center; justify-content:center; color:#777;">[Pet Photo]</div>
+        <img src="images/nfc4.jpg" alt="Oliver" style="width: 100%; height: 200px; object-fit: cover;">
+        <div class="card-content">
+          <h3>Delilah</h3>
+          <p style="margin: 0.5rem 0;"><strong>Species:</strong> Norwegian Forest Cat</p>
+          <p style="margin-bottom: 0.5rem;"><strong>Age:</strong> 1.5 Years</p>
+          <p style="margin-bottom: 1rem;"><strong>Vaccinated:</strong> Yes ✅</p>
+          <button class="btn-primary" style="width: 100%; border: none; cursor: pointer;">Request Adoption</button>
+        </div>
+      </div>
+
+      <!-- Pet 2: Ragdoll -->
+      <div class="card">
+        <img src="images/ragdoll1.jpg" alt="Simba" style="width: 100%; height: 200px; object-fit: cover;">
         <div class="card-content">
           <h3>Simba</h3>
-          <p style="margin: 0.5rem 0;"><strong>Species:</strong> Local Cat</p>
+          <p style="margin: 0.5rem 0;"><strong>Species:</strong> Ragdoll</p>
           <p style="margin-bottom: 0.5rem;"><strong>Age:</strong> 8 Months</p>
           <p style="margin-bottom: 1rem;"><strong>Vaccinated:</strong> Yes ✅</p>
           <button class="btn-primary" style="width: 100%; border: none; cursor: pointer;">Request Adoption</button>
         </div>
       </div>
 
-      <!-- Pet Card 2 -->
+      <!-- Pet 3: Rottweiler -->
       <div class="card">
-        <div style="height:200px; background:#e0e0e0; display:flex; align-items:center; justify-content:center; color:#777;">[Pet Photo]</div>
+        <img src="images/rottweiler1.webp" alt="Rocky" style="width: 100%; height: 200px; object-fit: cover;">
         <div class="card-content">
           <h3>Rocky</h3>
-          <p style="margin: 0.5rem 0;"><strong>Species:</strong> Deshi Dog</p>
-          <p style="margin-bottom: 0.5rem;"><strong>Age:</strong> 1 Year</p>
+          <p style="margin: 0.5rem 0;"><strong>Species:</strong> Rottweiler</p>
+          <p style="margin-bottom: 0.5rem;"><strong>Age:</strong> 2 Years</p>
           <p style="margin-bottom: 1rem;"><strong>Vaccinated:</strong> Yes ✅</p>
           <button class="btn-primary" style="width: 100%; border: none; cursor: pointer;">Request Adoption</button>
         </div>
       </div>
 
-      <!-- Pet Card 3 -->
+      <!-- Pet 4: Beagle -->
       <div class="card">
-        <div style="height:200px; background:#e0e0e0; display:flex; align-items:center; justify-content:center; color:#777;">[Pet Photo]</div>
+        <img src="images/beagle1.webp" alt="Charlie" style="width: 100%; height: 200px; object-fit: cover;">
+        <div class="card-content">
+          <h3>Charlie</h3>
+          <p style="margin: 0.5rem 0;"><strong>Species:</strong> Beagle (Dog)</p>
+          <p style="margin-bottom: 0.5rem;"><strong>Age:</strong> 10 Months</p>
+          <p style="margin-bottom: 1rem;"><strong>Vaccinated:</strong> Yes ✅</p>
+          <button class="btn-primary" style="width: 100%; border: none; cursor: pointer;">Request Adoption</button>
+        </div>
+      </div>
+
+      <!-- Pet 5: Bengal Cat -->
+      <div class="card">
+        <img src="images/bengal1.webp" alt="Milo" style="width: 100%; height: 200px; object-fit: cover;">
         <div class="card-content">
           <h3>Milo</h3>
-          <p style="margin: 0.5rem 0;"><strong>Species:</strong> Kitten</p>
+          <p style="margin: 0.5rem 0;"><strong>Species:</strong> Bengal Cat</p>
           <p style="margin-bottom: 0.5rem;"><strong>Age:</strong> 3 Months</p>
           <p style="margin-bottom: 1rem;"><strong>Vaccinated:</strong> Pending ⏳</p>
           <button class="btn-primary" style="width: 100%; border: none; cursor: pointer;">Request Adoption</button>
@@ -70,6 +112,6 @@
   <footer>
     <p>&copy; 2026 PawsitiveBD. Built for community animal rescue in Bangladesh.</p>
   </footer>
-
+  <script src="script.js"></script>
 </body>
 </html>

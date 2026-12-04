@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile - PawsitiveBD</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .profile-card {
+      background: linear-gradient(135deg, #1b5e20, #43a047);
+      color: #fff;
+      border-radius: 18px;
+      padding: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      box-shadow: 0 12px 28px rgba(27, 94, 32, 0.25);
+    }
+    #profile-avatar {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      background: #ffb300;
+      color: #1f1600;
+      border: 4px solid rgba(255, 255, 255, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+    #profile-email { opacity: 0.9; margin-bottom: 0.6rem; overflow-wrap: anywhere; }
+    .role-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 0.25rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    #my-reports-list { display: grid; gap: 1rem; }
+    #my-reports-list:empty::after {
+      content: "🐾 No reports yet. Your submitted rescue reports will appear here.";
+      background: #fff;
+      border: 2px dashed #a5d6a7;
+      border-radius: 14px;
+      padding: 1.5rem;
+      text-align: center;
+      color: #666;
+    }
+    .profile-actions {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 2.5rem;
+    }
+    #logout-btn {
+      background: #fff;
+      color: #c62828;
+      border: 2px solid #c62828;
+      padding: 0.7rem 1.6rem;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    #logout-btn:hover { background: #c62828; color: #fff; }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar (filled in by script.js) -->
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">🐾 PawsitiveBD</a>
+    </div>
+  </header>
+
+  <div class="container" style="max-width: 850px;">
+    <h2 class="section-title" style="margin-top: 0;">User Profile & Activity</h2>
+
+    <div class="profile-card">
+      <div id="profile-avatar">G</div>
+      <div>
+        <h3 id="profile-name">Guest</h3>
+        <p id="profile-email">Not logged in</p>
+        <span class="role-badge">🐾 Community Member</span>
+      </div>
+    </div>
+
+    <h3 style="color: #1b5e20; margin: 2.5rem 0 1rem;">📋 My Submitted Rescue Reports</h3>
+    <div id="my-reports-list"></div>
+
+    <div class="profile-actions">
+      <a href="report.html" class="btn-primary">+ New Report</a>
+      <button type="button" id="logout-btn">Log Out</button>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 PawsitiveBD. Built for community animal rescue in Bangladesh.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

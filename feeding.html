@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feeding & Care Hub - PawsitiveBD</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Leaflet OpenStreetMap CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">🐾 PawsitiveBD</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="cases.html">Rescue Cases</a></li>
+        <li><a href="adopt.html">Adopt</a></li>
+        <li><a href="feeding.html">Feeding Map</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="report.html">Report Animal</a></li>
+        <li><a href="profile.html">My Profile</a></li>
+        <li><a href="login.html" class="btn-login" style="background: #2e7d32; color: white; padding: 0.4rem 0.9rem; border-radius: 6px;">Hi, Rafi</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <div class="container">
+    <h2 class="section-title">Community Feeding & Care Hub</h2>
+    <p style="color: #666; margin-bottom: 1.5rem;">
+      Interactive map of verified street animal feeding zones across Dhaka to prevent overlap and ensure daily care.
+    </p>
+
+    <!-- Interactive Map Container -->
+    <div id="feeding-map" style="height: 420px; width: 100%; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin-bottom: 2.5rem; z-index: 1;"></div>
+
+    <!-- Feeding Schedule Cards -->
+    <div class="grid">
+      <div class="card">
+        <div class="card-content">
+          <h3>📍 Uttara Sector 7 Park Gate</h3>
+          <p style="margin: 0.5rem 0;"><strong>Schedule:</strong> Daily at 8:00 AM & 7:30 PM</p>
+          <p style="margin-bottom: 0.5rem;"><strong>Lead Volunteer:</strong> Rafi Ahmed (Verified ✅)</p>
+          <p style="color: #555; font-size: 0.95rem; margin-bottom: 1rem;">Dry kibble, clean water bowls, and basic wound check for ~12 community dogs.</p>
+          <button type="button" class="btn-primary" onclick="focusSpot(0)" style="width: 100%; border: none; cursor: pointer;">Locate on Map</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-content">
+          <h3>📍 Dhanmondi Lake (Rabindra Sarobar)</h3>
+          <p style="margin: 0.5rem 0;"><strong>Schedule:</strong> Daily at 6:30 PM</p>
+          <p style="margin-bottom: 0.5rem;"><strong>Lead Volunteer:</strong> Nadia Islam (Verified ✅)</p>
+          <p style="color: #555; font-size: 0.95rem; margin-bottom: 1rem;">Boiled rice, chicken, and fresh water refills for stray cats and dogs.</p>
+          <button type="button" class="btn-primary" onclick="focusSpot(1)" style="width: 100%; border: none; cursor: pointer;">Locate on Map</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-content">
+          <h3>📍 Mirpur DOHS Avenue 4</h3>
+          <p style="margin: 0.5rem 0;"><strong>Schedule:</strong> Tue, Thu, Sat at 9:00 AM</p>
+          <p style="margin-bottom: 0.5rem;"><strong>Lead Volunteer:</strong> Tanvir Hasan (Verified ✅)</p>
+          <p style="color: #555; font-size: 0.95rem; margin-bottom: 1rem;">Vaccination tracking and morning feeding station for neighborhood strays.</p>
+          <button type="button" class="btn-primary" onclick="focusSpot(2)" style="width: 100%; border: none; cursor: pointer;">Locate on Map</button>
+        </div>
+      </div>
+            <div class="card">
+        <div class="card-content">
+          <h3>📍 Gulshan 2 Park Corner</h3>
+          <p style="margin: 0.5rem 0;"><strong>Schedule:</strong> Daily at 8:30 PM</p>
+          <p style="margin-bottom: 0.5rem;"><strong>Lead Volunteer:</strong> PawCare BD</p>
+          <p style="color: #555; font-size: 0.95rem; margin-bottom: 1rem;">Evening food and fresh water for street animals near the park.</p>
+          <button type="button" class="btn-primary" onclick="focusSpot(3)" style="width: 100%; border: none; cursor: pointer;">Locate on Map</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 PawsitiveBD. Built for community animal rescue in Bangladesh.</p>
+  </footer>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    // Initialize Dhaka Map
+    const map = L.map('feeding-map').setView([23.8103, 90.4125], 12);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    // Feeding Zone Pins
+    const spots = [
+      { name: "Uttara Sector 7 Feeding Zone", coords: [23.8686, 90.3965], info: "Daily 8:00 AM & 7:30 PM - Lead: Rafi" },
+      { name: "Dhanmondi Lake Feeding Zone", coords: [23.7461, 90.3742], info: "Daily 6:30 PM - Lead: Nadia" },
+      { name: "Mirpur DOHS Feeding Zone", coords: [23.8365, 90.3695], info: "Tue/Thu/Sat 9:00 AM - Lead: Tanvir" },
+      { name: "Gulshan 2 Park Corner", coords: [23.7940, 90.4143], info: "Daily 8:30 PM - Lead: PawCare BD" }
+    ];
+
+    const markers = spots.map(spot => {
+      return L.marker(spot.coords).addTo(map)
+        .bindPopup(`<b>${spot.name}</b><br>${spot.info}`);
+    });
+
+    // Smoothly pan to pin and open popup when clicking a card button
+    function focusSpot(index) {
+      const target = spots[index];
+      if (!target) return;
+      document.getElementById('feeding-map').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      map.flyTo(target.coords, 15, { duration: 1.2 });
+      markers[index].openPopup();
+    }
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>

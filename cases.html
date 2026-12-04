@@ -14,10 +14,13 @@
       <a href="index.html" class="logo">🐾 PawsitiveBD</a>
       <ul class="nav-links">
         <li><a href="index.html">Home</a></li>
-        <li><a href="cases.html" class="active">Rescue Cases</a></li>
+        <li><a href="cases.html">Rescue Cases</a></li>
         <li><a href="adopt.html">Adopt</a></li>
+        <li><a href="feeding.html">Feeding Map</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
         <li><a href="report.html">Report Animal</a></li>
-        <li><a href="login.html" class="btn-login">Login</a></li>
+        <li><a href="profile.html">My Profile</a></li>
+        <li><a href="login.html" class="btn-login" style="background: #2e7d32; color: white; padding: 0.4rem 0.9rem; border-radius: 6px;">Hi, Rafi</a></li>
       </ul>
     </div>
   </header>
@@ -27,41 +30,194 @@
     <h2 class="section-title">Active Rescue Cases</h2>
     <p style="text-align: center; color: #666; margin-bottom: 2rem;">Track reported animal cases and rescue updates across neighborhoods.</p>
 
-    <div class="grid">
+    <!-- Print Report Summary Button -->
+    <div style="text-align: center; margin-bottom: 2rem;">
+      <button type="button" id="print-report-btn" style="background: #1b5e20; color: white; border: none; padding: 0.6rem 1.2rem; border-radius: 6px; font-size: 0.95rem; cursor: pointer; font-weight: 600;">🖨️ Export / Print Official Case Summary</button>
+    </div>
+
+    <div class="grid" id="dynamic-cases-container" >
       <!-- Case 1 -->
       <div class="card">
-        <div style="height:200px; background:#e0e0e0; display:flex; align-items:center; justify-content:center; color:#777;">[Rescue Photo]</div>
+        <img src="images/g5.jpg" alt="Injured German Shepherd" style="width: 100%; height: 200px; object-fit: cover;">
         <div class="card-content">
           <h3>Injured Stray Dog - Uttara</h3>
           <p style="margin: 0.5rem 0;"><strong>Location:</strong> Sector 7, Road 11</p>
           <p style="margin-bottom: 0.5rem;"><strong>Severity:</strong> Critical 🔴</p>
           <p style="margin-bottom: 0.5rem;"><strong>Status:</strong> Reported</p>
-          <p style="color: #555; font-size: 0.95rem;">Found with a wounded leg requiring immediate medical attention.</p>
+          <p style="color: #555; font-size: 0.95rem; margin-bottom: 0.8rem;">Found with a wounded leg requiring immediate medical attention.</p>
+          <button class="btn-primary view-case-btn" style="width: 100%; border: none; cursor: pointer; font-size: 0.9rem;">View Timeline & Updates</button>
         </div>
       </div>
 
       <!-- Case 2 -->
       <div class="card">
-        <div style="height:200px; background:#e0e0e0; display:flex; align-items:center; justify-content:center; color:#777;">[Rescue Photo]</div>
+        <img src="images/british_shorthair1.jpg" alt="Kitten with Eye Infection" style="width: 100%; height: 200px; object-fit: cover;">
         <div class="card-content">
           <h3>Kitten with Eye Infection - Dhanmondi</h3>
           <p style="margin: 0.5rem 0;"><strong>Location:</strong> Road 27, near park</p>
           <p style="margin-bottom: 0.5rem;"><strong>Severity:</strong> Sick 🟡</p>
           <p style="margin-bottom: 0.5rem;"><strong>Status:</strong> Under Treatment</p>
-          <p style="color: #555; font-size: 0.95rem;">Rescued by local volunteers and currently admitted at the local vet clinic.</p>
+          <p style="color: #555; font-size: 0.95rem; margin-bottom: 0.8rem;">Rescued by local volunteers and currently admitted at the local vet clinic.</p>
+          <button class="btn-primary view-case-btn" style="width: 100%; border: none; cursor: pointer; font-size: 0.9rem;">View Timeline & Updates</button>
         </div>
       </div>
 
       <!-- Case 3 -->
       <div class="card">
-        <div style="height:200px; background:#e0e0e0; display:flex; align-items:center; justify-content:center; color:#777;">[Rescue Photo]</div>
+        <img src="images/p2.jpg" alt="Abandoned Puppy" style="width: 100%; height: 200px; object-fit: cover;">
         <div class="card-content">
           <h3>Abandoned Puppy - Bashundhara</h3>
           <p style="margin: 0.5rem 0;"><strong>Location:</strong> Block D</p>
           <p style="margin-bottom: 0.5rem;"><strong>Severity:</strong> Mild 🟢</p>
           <p style="margin-bottom: 0.5rem;"><strong>Status:</strong> Rescued</p>
-          <p style="color: #555; font-size: 0.95rem;">Safe and resting at a foster home waiting for adoption clearance.</p>
+          <p style="color: #555; font-size: 0.95rem; margin-bottom: 0.8rem;">Safe and resting at a foster home waiting for adoption clearance.</p>
+          <button class="btn-primary view-case-btn" style="width: 100%; border: none; cursor: pointer; font-size: 0.9rem;">View Timeline & Updates</button>
         </div>
+      </div>
+       <!-- Case: 4 -->
+      <div class="card">
+        <img src="images/husky1.jpg" alt="Siberian Husky" style="width: 100%; height: 200px; object-fit: cover;">
+        <div class="card-content">
+          <h3>Siberian Husky - Gulshan</h3>
+          <p style="margin: 0.5rem 0;"><strong>Location:</strong> Road 11, Gulshan-2</p>
+          <p style="margin-bottom: 0.5rem;"><strong>Severity:</strong> Moderate 🟡</p>
+          <p style="margin-bottom: 0.5rem;"><strong>Status:</strong> Under Treatment</p>
+          <p style="color: #555; font-size: 0.95rem; margin-bottom: 0.8rem;">Found wandering near commercial area, currently resting safely with our foster team.</p>
+          <button class="btn-primary view-case-btn" style="width: 100%; border: none; cursor: pointer; font-size: 0.9rem;">View Timeline & Updates</button>
+        </div>
+      </div>
+       <!-- Case: 5 -->
+      <!-- Case: Fluffy Puppy Rescue -->
+      <div class="card">
+        <img src="images/fluffy1.avif" alt="Fluffy Rescue Puppy" style="width: 100%; height: 200px; object-fit: cover;">
+        <div class="card-content">
+          <h3>Fluffy Puppy - Banani</h3>
+          <p style="margin: 0.5rem 0;"><strong>Location:</strong> Road 11, Banani</p>
+          <p style="margin-bottom: 0.5rem;"><strong>Severity:</strong> Mild 🟢</p>
+          <p style="margin-bottom: 0.5rem;"><strong>Status:</strong> Rescued</p>
+          <p style="color: #555; font-size: 0.95rem; margin-bottom: 0.8rem;">Found abandoned near a park, healthy, playful, and ready for foster care.</p>
+          <button class="btn-primary view-case-btn" style="width: 100%; border: none; cursor: pointer; font-size: 0.9rem;">View Timeline & Updates</button>
+        </div>
+      </div>
+      <!-- Case: Pomeranian -->
+      <div class="card">
+        <img src="images/pomerian1.jpg" alt="Pomeranian Dog" style="width: 100%; height: 200px; object-fit: cover;">
+        <div class="card-content">
+          <h3>Pomeranian Rescue - Bashundhara</h3>
+          <p style="margin: 0.5rem 0;"><strong>Location:</strong> Block D, Bashundhara R/A</p>
+          <p style="margin-bottom: 0.5rem;"><strong>Severity:</strong> Mild 🟢</p>
+          <p style="margin-bottom: 0.5rem;"><strong>Status:</strong> Rescued</p>
+          <p style="color: #555; font-size: 0.95rem; margin-bottom: 0.8rem;">Found wandering near commercial area, safe and resting at a foster home waiting for adoption clearance.</p>
+          <button class="btn-primary view-case-btn" style="width: 100%; border: none; cursor: pointer; font-size: 0.9rem;">View Timeline & Updates</button>
+        </div>
+      </div>
+
+      <!-- Case: Calico -->
+      <div class="card">
+        <img src="images/callico1.jpg" alt="Calico Cat" style="width: 100%; height: 200px; object-fit: cover;">
+        <div class="card-content">
+          <h3>Calico Cat Rescue - Dhanmondi</h3>
+          <p style="margin: 0.5rem 0;"><strong>Location:</strong> Road 15, Dhanmondi</p>
+          <p style="margin-bottom: 0.5rem;"><strong>Severity:</strong> Sick 🟡</p>
+          <p style="margin-bottom: 0.5rem;"><strong>Status:</strong> Under Treatment</p>
+          <p style="color: #555; font-size: 0.95rem; margin-bottom: 0.8rem;">Rescued with mild malnutrition and currently receiving specialized veterinary care.</p>
+          <button class="btn-primary view-case-btn" style="width: 100%; border: none; cursor: pointer; font-size: 0.9rem;">View Timeline & Updates</button>
+        </div>
+      </div>
+
+      <!-- Case: Labrador Retriever -->
+      <div class="card">
+        <img src="images/labrador_retriever1.webp" alt="Labrador Retriever" style="width: 100%; height: 200px; object-fit: cover;">
+        <div class="card-content">
+          <h3>Labrador Retriever - Uttara</h3>
+          <p style="margin: 0.5rem 0;"><strong>Location:</strong> Sector 3, Uttara</p>
+          <p style="margin-bottom: 0.5rem;"><strong>Severity:</strong> Critical 🔴</p>
+          <p style="margin-bottom: 0.5rem;"><strong>Status:</strong> Reported</p>
+          <p style="color: #555; font-size: 0.95rem; margin-bottom: 0.8rem;">Friendly adult labrador found stranded near lake park, requires immediate shelter placement.</p>
+          <button class="btn-primary view-case-btn" style="width: 100%; border: none; cursor: pointer; font-size: 0.9rem;">View Timeline & Updates</button>
+        </div>
+      </div>
+
+      <!-- Case: Maine Coon -->
+      <div class="card">
+        <img src="images/mainecoon1.jpg" alt="Maine Coon Cat" style="width: 100%; height: 200px; object-fit: cover;">
+        <div class="card-content">
+          <h3>Maine Coon Mix - Gulshan</h3>
+          <p style="margin: 0.5rem 0;"><strong>Location:</strong> Road 104, Gulshan-2</p>
+          <p style="margin-bottom: 0.5rem;"><strong>Severity:</strong> Mild 🟢</p>
+          <p style="margin-bottom: 0.5rem;"><strong>Status:</strong> Rescued</p>
+          <p style="color: #555; font-size: 0.95rem; margin-bottom: 0.8rem;">Long-haired cat rescued from apartment alleyway, safe and groomed at rescue hub.</p>
+          <button class="btn-primary view-case-btn" style="width: 100%; border: none; cursor: pointer; font-size: 0.9rem;">View Timeline & Updates</button>
+        </div>
+      </div>
+
+      <!-- Case: Shih Tzu -->
+      <div class="card">
+        <img src="images/Shih Tzu 1.avif" alt="Shih Tzu" style="width: 100%; height: 200px; object-fit: cover;">
+        <div class="card-content">
+          <h3>Shih Tzu Rescue - Banani</h3>
+          <p style="margin: 0.5rem 0;"><strong>Location:</strong> Block F, Banani</p>
+          <p style="margin-bottom: 0.5rem;"><strong>Severity:</strong> Sick 🟡</p>
+          <p style="margin-bottom: 0.5rem;"><strong>Status:</strong> Under Treatment</p>
+          <p style="color: #555; font-size: 0.95rem; margin-bottom: 0.8rem;">Found with matted fur and minor skin infection, currently undergoing grooming and medical treatment.</p>
+          <button class="btn-primary view-case-btn" style="width: 100%; border: none; cursor: pointer; font-size: 0.9rem;">View Timeline & Updates</button>
+        </div>
+      </div>
+
+      <!-- Case: Bombay -->
+      <div class="card">
+        <img src="images/bombay1.webp" alt="Bombay Cat" style="width: 100%; height: 200px; object-fit: cover;">
+        <div class="card-content">
+          <h3>Bombay Black Cat - Mirpur</h3>
+          <p style="margin: 0.5rem 0;"><strong>Location:</strong> Section 12, Mirpur</p>
+          <p style="margin-bottom: 0.5rem;"><strong>Severity:</strong> Mild 🟢</p>
+          <p style="margin-bottom: 0.5rem;"><strong>Status:</strong> Rescued</p>
+          <p style="color: #555; font-size: 0.95rem; margin-bottom: 0.8rem;">Sleek black cat sheltered safely by local volunteers awaiting permanent adoption.</p>
+          <button class="btn-primary view-case-btn" style="width: 100%; border: none; cursor: pointer; font-size: 0.9rem;">View Timeline & Updates</button>
+        </div>
+      </div>
+
+      <!-- Case: Husky -->
+      <div class="card">
+        <img src="images/husky4.jpg" alt="Siberian Husky" style="width: 100%; height: 200px; object-fit: cover;">
+        <div class="card-content">
+          <h3>Siberian Husky - Baridhara</h3>
+          <p style="margin: 0.5rem 0;"><strong>Location:</strong> Park Road, Baridhara</p>
+          <p style="margin-bottom: 0.5rem;"><strong>Severity:</strong> Critical 🔴</p>
+          <p style="margin-bottom: 0.5rem;"><strong>Status:</strong> Reported</p>
+          <p style="color: #555; font-size: 0.95rem; margin-bottom: 0.8rem;">High-energy breed found exhausted near diplomatic zone, awaiting rescue team pickup.</p>
+          <button class="btn-primary view-case-btn" style="width: 100%; border: none; cursor: pointer; font-size: 0.9rem;">View Timeline & Updates</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Case Details Modal -->
+  <div id="case-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.65); z-index: 1000; align-items: center; justify-content: center; padding: 1rem;">
+    <div style="background: #fff; max-width: 520px; width: 100%; border-radius: 10px; padding: 1.8rem; position: relative; box-shadow: 0 10px 25px rgba(0,0,0,0.2); max-height: 90vh; overflow-y: auto;">
+      <button id="close-modal" style="position: absolute; top: 1rem; right: 1rem; background: #eee; border: none; width: 32px; height: 32px; border-radius: 50%; font-size: 1.1rem; cursor: pointer; font-weight: bold;">&times;</button>
+      
+      <h3 id="modal-title" style="color: #1b5e20; margin-bottom: 0.5rem;">Case Details</h3>
+      <p id="modal-location" style="font-size: 0.95rem; margin-bottom: 0.3rem;"></p>
+      <p id="modal-status" style="font-size: 0.95rem; margin-bottom: 1rem;"></p>
+      <p id="modal-desc" style="color: #555; font-size: 0.95rem; background: #f9f9f9; padding: 0.8rem; border-radius: 6px; margin-bottom: 1.2rem;"></p>
+
+      <!-- Rescue Timeline -->
+      <h4 style="font-size: 0.95rem; margin-bottom: 0.5rem; color: #333;">📍 Live Rescue Timeline</h4>
+      <ul style="list-style: none; padding-left: 0.8rem; border-left: 3px solid #2e7d32; margin-bottom: 1.2rem; font-size: 0.9rem;">
+        <li style="margin-bottom: 0.4rem;">✅ <strong>Alert Logged:</strong> Community report received</li>
+        <li style="margin-bottom: 0.4rem;">🚑 <strong>Dispatch Status:</strong> <span id="modal-timeline-status">Reported</span></li>
+        <li>🏥 <strong>Protocol:</strong> Nearest verified Dhaka volunteer notified</li>
+      </ul>
+
+      <!-- Community / Volunteer Notes -->
+      <h4 style="font-size: 0.95rem; margin-bottom: 0.5rem; color: #333;">💬 Volunteer Field Updates</h4>
+      <div id="modal-comments" style="font-size: 0.88rem; color: #444; margin-bottom: 0.8rem; max-height: 110px; overflow-y: auto;">
+        <p style="background: #e8f5e9; padding: 0.5rem; border-radius: 5px; margin-bottom: 0.4rem;"><strong>Control Room:</strong> Case verified and pinned on active Dhaka rescue radar.</p>
+      </div>
+      <div style="display: flex; gap: 0.5rem;">
+        <input type="text" id="modal-comment-input" placeholder="Add a rescue update note..." style="flex: 1; padding: 0.5rem; border: 1px solid #ccc; border-radius: 5px;">
+        <button id="modal-comment-btn" class="btn-primary" style="border: none; padding: 0.5rem 1rem; cursor: pointer;">Post</button>
       </div>
     </div>
   </div>
@@ -71,5 +227,6 @@
     <p>&copy; 2026 PawsitiveBD. Built for community animal rescue in Bangladesh.</p>
   </footer>
 
+  <script src="script.js"></script>
 </body>
 </html>
